@@ -1,2 +1,5 @@
-# Local configuration with the NewsAPI key
-config.js
+node_modules/
+coverage/
+test-results/
+playwright-report/
+.DS_Store

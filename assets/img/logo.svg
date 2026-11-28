@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="InvoicePro">
+  <rect width="64" height="64" rx="14" fill="#0b6b53"/>
+  <path d="M20 12h18l8 8v30a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  <path d="M38 12v6a2 2 0 0 0 2 2h6z" fill="#b7e0d2"/>
+  <path d="M24 28h16M24 34h16M24 40h9" stroke="#0b6b53" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 44.500l3.500 3.500 7-8" fill="none" stroke="#0b6b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,77 @@
+/* The invoice itself: on screen, on paper and in the PDF. Plain hex colours only,
+   because the PDF renderer does not understand newer colour functions. */
+.paper {
+  background: #ffffff; color: #1d2433;
+  border: 1px solid #e2e6ec; border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  padding: 28px;
+  font-size: 12px; line-height: 1.45;
+  display: grid; gap: 18px;
+}
+.paper p { margin: 0; }
+.paper table { border-collapse: collapse; width: 100%; }
+.paper__head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.paper__seller { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.paper__logo { max-width: 72px; max-height: 56px; object-fit: contain; flex: none; }
+.paper__business { font-size: 16px; font-weight: 700; color: #101828; }
+.paper__lines { white-space: pre-line; }
+.paper__key, .paper__label { color: #667085; }
+.paper__label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px !important; }
+.paper__meta { text-align: right; flex: none; }
+.paper__title { font-size: 20px; font-weight: 700; color: #0b6b53; letter-spacing: -0.01em; margin-bottom: 6px !important; }
+.paper__draft { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid #98a2b3; border-radius: 4px; font-size: 10px; font-weight: 700; color: #667085; text-transform: uppercase; letter-spacing: 0.06em; vertical-align: middle; }
+.paper__meta table { width: auto; margin-left: auto; }
+.paper__meta th { text-align: left; font-weight: 400; color: #667085; padding: 1px 12px 1px 0; }
+.paper__meta td { text-align: right; font-weight: 600; padding: 1px 0; }
+.paper__parties { border-top: 1px solid #e2e6ec; padding-top: 14px; }
+.paper__name { font-weight: 700; font-size: 13px; color: #101828; }
+
+.paper__items th { background: #f2f4f7; color: #475467; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; padding: 7px 8px; }
+.paper__items td { padding: 8px; border-bottom: 1px solid #e9ecf1; vertical-align: top; }
+.paper__items .c-r, .paper__tax .c-r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.paper__items .c-n { width: 28px; color: #667085; }
+.paper__hsn { display: block; font-size: 10px; color: #667085; }
+
+.paper__bottom { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.paper__notes { display: grid; gap: 12px; }
+.paper__words { font-weight: 600; }
+.paper__small { font-size: 10.5px; color: #667085; }
+.paper__tax th { font-size: 10px; color: #667085; text-align: left; padding: 4px 6px; border-bottom: 1px solid #d5dae2; font-weight: 600; }
+.paper__tax td { padding: 4px 6px; border-bottom: 1px solid #eef0f4; font-variant-numeric: tabular-nums; }
+.paper__sums th { text-align: left; font-weight: 400; color: #475467; padding: 4px 0; }
+.paper__sums td { text-align: right; padding: 4px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.paper__sums .is-total th, .paper__sums .is-total td { border-top: 2px solid #101828; padding-top: 8px; font-size: 15px; font-weight: 700; color: #101828; }
+.paper__sums .is-due th, .paper__sums .is-due td { font-weight: 700; color: #0b6b53; }
+.paper__foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: end; border-top: 1px solid #e2e6ec; padding-top: 14px; }
+.paper__sign { text-align: right; }
+.paper__sign img { max-height: 54px; max-width: 160px; margin: 0 0 4px auto; object-fit: contain; }
+.paper__sign p:first-of-type { font-weight: 600; }
+
+/* Print and PDF: the page is the frame, so the card styling is dropped. */
+.paper--flat { border: 0; box-shadow: none; border-radius: 0; padding: 0; }
+
+/* The preview column can be narrower than a phone screen: stack the two-column parts. */
+@container (max-width: 520px) {
+  .paper { padding: 16px; }
+  .paper__head { flex-direction: column; }
+  .paper__meta { text-align: left; }
+  .paper__meta table { margin-left: 0; }
+  .paper__bottom, .paper__foot { grid-template-columns: minmax(0, 1fr); }
+  .paper__sign { text-align: left; }
+  .paper__sign img { margin-left: 0; }
+  .paper__items th, .paper__items td { padding: 6px 4px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #ffffff !important; }
+  .no-print, .top, #notices, .toasts, dialog { display: none !important; }
+  #view { max-width: none; padding: 0; }
+  .editor, .editor__cols { display: block; }
+  .editor__side { position: static; }
+  .editor__preview { max-height: none; overflow: visible; }
+  .paper { border: 0; box-shadow: none; border-radius: 0; padding: 0; font-size: 11pt; }
+  .paper__items tr, .paper__bottom, .paper__foot { break-inside: avoid; }
+  .paper__items thead { display: table-header-group; }
+  .paper__items th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

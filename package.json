@@ -1,0 +1,28 @@
+{
+  "name": "invoicepro",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GST invoicing in the browser: exact tax maths, saved invoices and clients, PDF export. No server, no account.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nikhil Bansal",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/",
+    "test:coverage": "node --test --experimental-test-coverage tests/",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "typecheck": "tsc -p jsconfig.json",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "eslint": "^9.14.0",
+    "globals": "^15.12.0",
+    "typescript": "^5.6.3",
+    "@playwright/test": "^1.49.0"
+  }
+}
