@@ -1,10 +1,16 @@
-const apiKey = '6b42ad81d41a40b58aed853ecbf38261'; // Your API key
+// The NewsAPI key is loaded from config.js, which is not committed to the repository.
+// Copy config.example.js to config.js and add your own key (see README).
+const apiKey = window.NEWS_API_KEY || '';
 const newsContainer = document.getElementById('news-articles');
 
 let currentIndex = 0; // Start with the first article
 const articlesToShow = [];
 
 async function fetchNews() {
+    if (!apiKey) {
+        newsContainer.innerHTML = '<p>News feed is not configured. Add your NewsAPI key in config.js.</p>';
+        return;
+    }
     try {
         const response = await fetch(`https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}&category=business`);
         const data = await response.json();
