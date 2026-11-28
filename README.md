@@ -233,7 +233,6 @@ src/
     files.js            downloads, image scaling, PDF
     views/              invoices, editor, clients, settings
 assets/css/             base, app, document (screen, print, PDF), landing
-assets/fonts/           Inter, self-hosted (SIL Open Font License)
 tests/                  130 unit tests
 e2e/                    18 end-to-end tests
 tools/serve.mjs         development server

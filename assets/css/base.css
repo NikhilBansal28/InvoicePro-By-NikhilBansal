@@ -1,14 +1,4 @@
 /* Design tokens, reset, and the controls shared by the landing page and the app. */
-
-/* Inter, self-hosted (SIL Open Font License) so no request leaves the site. */
-@font-face {
-  font-family: "Inter var";
-  src: url("../fonts/inter-latin-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --bg: #f4f6f8;
   --surface: #ffffff;
@@ -32,7 +22,7 @@
   --radius-sm: 7px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
   --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
-  --font: "Inter var", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --wrap: 1240px;
 }
 
@@ -43,7 +33,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.5 var(--font);
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, figure { margin: 0; }
