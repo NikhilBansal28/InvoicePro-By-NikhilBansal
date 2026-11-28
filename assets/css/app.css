@@ -5,7 +5,7 @@
 .top__in { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
 .brand img { width: 26px; height: 26px; }
-.nav { display: flex; gap: 4px; flex: 1; }
+.nav { display: flex; gap: 4px; flex: 1; min-width: 0; }
 .nav a { padding: 7px 12px; border-radius: var(--radius-sm); color: var(--muted); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
 .nav a:hover { background: var(--bg); color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-dark); }
@@ -25,7 +25,7 @@ dialog::backdrop { background: rgba(16, 24, 40, 0.45); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 
 /* Pages */
-.page { display: grid; gap: 18px; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .page--narrow { max-width: 880px; }
 .page__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .page__actions, .row-end, .row-start, .empty__actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -57,7 +57,8 @@ fieldset.card > :not(legend) { clear: both; }
 .chip[aria-pressed="true"] span { color: #d0d5dd; }
 .search { max-width: 280px; }
 
-.table-wrap { overflow-x: auto; }
+/* position: relative keeps visually hidden text inside the scroll area, so it cannot widen the page. */
+.table-wrap { overflow-x: auto; position: relative; }
 .table th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table th.c-r { text-align: right; }
 .table td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -143,7 +144,10 @@ fieldset.card > :not(legend) { clear: both; }
   .editor__preview { max-height: none; }
 }
 @media (max-width: 760px) {
-  .top__in { gap: 10px; padding: 0 12px; }
+  .top__in { gap: 6px; padding: 0 10px; }
+  .nav { gap: 0; overflow-x: auto; }
+  .nav a { padding: 7px 8px; }
+  .top .btn { padding: 6px 8px; flex: none; }
   .brand span { display: none; }
   #view { padding: 16px 12px 48px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

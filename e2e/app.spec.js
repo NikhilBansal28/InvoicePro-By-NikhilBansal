@@ -4,8 +4,10 @@ import { expect, test } from '@playwright/test';
 
 const APP = '/invoice.html';
 
-/** Fail the test on any console error or uncaught exception. */
+/** Pin the clock, and fail the test on any console error or uncaught exception. */
 test.beforeEach(async ({ page }) => {
+  // A fixed date keeps invoice numbers and due dates the same whenever the tests run.
+  await page.clock.setFixedTime(new Date('2026-11-28T10:00:00'));
   page.on('pageerror', (error) => { throw error; });
   page.on('console', (message) => {
     if (message.type() === 'error') throw new Error(`Console error: ${message.text()}`);
@@ -202,13 +204,23 @@ test('an invoice downloads as a PDF named after its number', async ({ page }) =>
   expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
 });
 
-test('the editor fits a phone screen without sideways scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('every page fits a phone screen without sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  // A wide typeface stands in for systems whose default font is wider than the one this was designed on.
+  const widen = () => page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   await loadSample(page);
+  await widen();
+  expect(await overflow(), 'invoice list').toBeLessThanOrEqual(0);
   await page.getByRole('link', { name: 'INV/2026-27/0004' }).click();
   await expect(page.locator('.paper')).toBeVisible();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  expect(await overflow(), 'editor').toBeLessThanOrEqual(0);
+  await page.getByRole('link', { name: 'Clients', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Clients' })).toBeVisible();
+  expect(await overflow(), 'clients').toBeLessThanOrEqual(0);
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  expect(await overflow(), 'settings').toBeLessThanOrEqual(0);
 });
 
 test('the landing page leads into the app', async ({ page }) => {
