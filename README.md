@@ -185,13 +185,14 @@ Measured on this repository. Each figure can be reproduced with the command besi
 | GSTIN single-character errors detected | 525 of 525 | `tests/gstin.test.js` |
 | Runtime dependencies | 0 | `package.json` |
 | App size before compression (HTML, CSS, JavaScript) | 115 KB | sum of the files the app page loads |
+| App download size as served | 47 KB in 25 requests | Lighthouse, deployed site |
 
-Lighthouse scores for the deployed site are in the next table. They were measured once, on a desktop profile, and will vary a little between runs.
+Lighthouse scores for the deployed site, measured on 28 November 2026 with both the desktop and the mobile profile, which gave the same scores. Performance can vary by a point or two between runs.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Landing page | LH_INDEX | | | |
-| App | LH_APP | | | |
+| Landing page | 100 | 100 | 100 | 100 |
+| App | 100 | 100 | 100 | 100 |
 
 Coverage is for the calculation and storage code. The views are covered by the end-to-end tests, which are not counted in the coverage figure.
 
