@@ -187,7 +187,7 @@ Measured on this repository. Each figure can be reproduced with the command besi
 | App size before compression (HTML, CSS, JavaScript) | 115 KB | sum of the files the app page loads |
 | App download size as served | 47 KB in 25 requests | Lighthouse, deployed site |
 
-Lighthouse scores for the deployed site on the desktop profile, last measured on 29 November 2026. On the mobile profile the app scored the same and the landing page scored 99 for performance and 100 for the rest. Performance can vary by a point or two between runs.
+Lighthouse scores for the deployed site, measured on 28 November 2026 with both the desktop and the mobile profile, which gave the same scores. Performance can vary by a point or two between runs.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
